@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Wallpaper Changer</string>
+    <string name="app_subtitle">Change wallpaper on unlock</string>
+    <string name="rotation_switch">Auto Wallpaper Change</string>
+    <string name="rotation_desc">Automatically change lock and home wallpaper on unlock</string>
+    <string name="battery_title">Battery Options</string>
+    <string name="battery_desc">Some Android systems restrict background apps heavily. Grant the permissions below, or the background service may be killed</string>
+    <string name="battery_optimization">Ignore battery optimization</string>
+    <string name="battery_tip_title">Battery optimization suggestion</string>
+    <string name="battery_tip_message">For reliable wallpaper changes on unlock, consider disabling battery optimization for this app. The background service may be killed otherwise. Set now?</string>
+    <string name="battery_tip_ok">Settings</string>
+    <string name="battery_tip_cancel">Later</string>
+    <string name="autostart_setting">Auto-start permission</string>
+    <string name="autostart_tip_title">Enable auto-start</string>
+    <string name="autostart_tip_message">Without auto-start permission, the app may not change wallpaper after being closed or the device reboots. Set now?</string>
+    <string name="freq_title">Frequency</string>
+    <string name="freq_dialog_title">Choose update frequency</string>
+    <string name="freq_on_unlock">On unlock</string>
+    <string name="freq_interval">Custom interval</string>
+    <string name="freq_interval_dialog_title">Custom interval</string>
+    <string name="freq_interval_invalid">At least 1 minute, max 7 days</string>
+    <string name="unit_day">d</string>
+    <string name="unit_hour">h</string>
+    <string name="unit_minute">m</string>
+    <string name="freq_summary_minutes">Every %1$d min</string>
+    <string name="freq_summary_hours">Every %1$d h</string>
+    <string name="freq_summary_days">Every %1$d d</string>
+    <string name="toast_service_started">Auto change enabled</string>
+    <string name="toast_battery_already">Battery optimization already ignored</string>
+    <string name="toast_service_stopped">Auto change disabled</string>
+    <string name="notification_channel_name">Wallpaper Changer Service</string>
+    <string name="notification_title">Wallpaper Changer running</string>
+    <string name="notification_text">Wallpaper will change when you unlock the screen</string>
+</resources>

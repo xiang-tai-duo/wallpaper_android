@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="120dp"
+    android:padding="1dp">
+
+    <ImageView
+        android:id="@+id/imageGalleryThumb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/thumb_placeholder"
+        android:scaleType="centerCrop" />
+
+    <ProgressBar
+        android:id="@+id/galleryThumbProgress"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/galleryCurrentHighlight"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_gallery_highlight"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/galleryCurrentCheck"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="6dp"
+        android:src="@drawable/ic_check_circle"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/galleryFavoriteHeart"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="6dp"
+        android:src="@drawable/ic_heart_filled"
+        android:visibility="gone"
+        app:tint="@color/accent_red" />
+
+</FrameLayout>

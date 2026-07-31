@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">壁纸轮换</string>
+    <string name="app_subtitle">解锁自动更换壁纸</string>
+    <string name="rotation_switch">壁纸轮播</string>
+    <string name="rotation_desc">解锁屏幕时自动更换锁屏和桌面壁纸</string>
+    <string name="battery_title">电池选项</string>
+    <string name="battery_desc">部分安卓系统的后台管控较严，需开启以下权限，否则后台可能被清理</string>
+    <string name="battery_optimization">忽略电池优化</string>
+    <string name="battery_tip_title">建议关闭电池优化</string>
+    <string name="battery_tip_message">为保证解锁后能稳定自动更换壁纸，建议将本应用加入电池优化白名单，否则后台服务可能被系统清理。是否现在设置？</string>
+    <string name="battery_tip_ok">去设置</string>
+    <string name="battery_tip_cancel">暂不</string>
+    <string name="autostart_setting">自启动权限</string>
+    <string name="autostart_tip_title">建议开启自启动</string>
+    <string name="autostart_tip_message">若未开启自启动权限，应用被关闭或重启后可能无法自动更换壁纸。是否现在去设置？</string>
+    <string name="freq_title">更新频率</string>
+    <string name="freq_dialog_title">选择更新频率</string>
+    <string name="freq_on_unlock">屏幕解锁后</string>
+    <string name="freq_interval">自定义时间</string>
+    <string name="freq_interval_dialog_title">自定义时间</string>
+    <string name="freq_interval_invalid">至少选择 1 分钟，最长 7 天</string>
+    <string name="unit_day">天</string>
+    <string name="unit_hour">时</string>
+    <string name="unit_minute">分</string>
+    <string name="freq_summary_minutes">每 %1$d 分钟</string>
+    <string name="freq_summary_hours">每 %1$d 小时</string>
+    <string name="freq_summary_days">每 %1$d 天</string>
+    <string name="toast_service_started">已开启自动换壁纸</string>
+    <string name="toast_battery_already">已忽略电池优化，无需重复设置</string>
+    <string name="toast_service_stopped">已关闭自动换壁纸</string>
+    <string name="notification_channel_name">壁纸轮换服务</string>
+    <string name="notification_title">壁纸轮换运行中</string>
+    <string name="notification_text">解锁屏幕时将自动更换壁纸</string>
+    <string name="privacy_contact_title">六、联系我们</string>
+</resources>
