@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐私声明 - 壁纸管理</title>
+    <meta name="description" content="壁纸管理 (Wallpaper Manager) 应用隐私声明。">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-card: #f6f8fa;
+            --text: #1f2328;
+            --text-secondary: #57606a;
+            --accent: #0969da;
+            --divider: #d0d7de;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0d1117;
+                --bg-card: #161b22;
+                --text: #e6edf3;
+                --text-secondary: #8d96a0;
+                --accent: #4493f8;
+                --divider: #30363d;
+            }
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 32px 20px 80px;
+        }
+        h1 {
+            font-size: 28px;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+        h2 {
+            font-size: 19px;
+            margin: 32px 0 8px;
+            color: var(--accent);
+            border-bottom: 1px solid var(--divider);
+            padding-bottom: 6px;
+        }
+        p {
+            margin: 8px 0;
+            color: var(--text);
+        }
+        .lead {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 0;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--divider);
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin: 12px 0;
+        }
+        ul {
+            margin: 6px 0;
+            padding-left: 20px;
+        }
+        li { margin: 4px 0; }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+        .meta {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid var(--divider);
+            color: var(--text-secondary);
+            font-size: 13sp;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--divider);
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>隐私声明</h1>
+        <p class="lead">壁纸管理 (Wallpaper Manager) · 最近更新日期：2026-07-30</p>
+        <p>
+            <span class="badge">GNU GPL v3</span>
+            <span class="badge">本地运行</span>
+            <span class="badge">无追踪</span>
+        </p>
+
+        <div class="card">
+            <p>我们非常重视您的隐私。本应用致力于以最小权限运行，所有壁纸图片均来自您主动选择的本地相册，应用本身不会上传、收集或分享您的任何个人信息。本应用为完全本地化的壁纸管理工具，您可手动选择图片并将其设为锁屏或桌面壁纸，不涉及任何网络上传与数据收集行为。</p>
+        </div>
+
+        <h2>一、信息收集</h2>
+        <p>本应用为完全本地化运行，不收集任何用户个人信息，不包含任何分析、统计或行为跟踪 SDK。您选择的相册文件夹、收藏、回收站及历史记录等所有数据仅保存在您的设备本地存储中，不会上传至任何服务器。</p>
+
+        <h2>二、权限说明</h2>
+        <p>本应用仅申请实现本地图片管理与手动设置壁纸所必需的最小权限：</p>
+        <ul>
+            <li><strong>设置壁纸（SET_WALLPAPER）</strong>：用于将您选择的图片设为锁屏或桌面壁纸。</li>
+            <li><strong>读取媒体图片（READ_MEDIA_IMAGES）</strong>：用于读取您主动选择的本地相册中的图片。</li>
+            <li><strong>旧版本存储权限（READ_EXTERNAL_STORAGE / WRITE_EXTERNAL_STORAGE）</strong>：仅用于兼容 Android 10 及以下设备访问相册。</li>
+        </ul>
+        <p>本应用不申请任何后台运行、自启动或电池优化相关权限。我们不会使用这些权限访问您未授权的图片或其他文件。</p>
+
+        <h2>三、与第三方共享</h2>
+        <p>本应用不会与任何第三方共享您的个人信息。应用内不包含任何广告 SDK、统计分析 SDK 或第三方数据收集组件。</p>
+
+        <h2>四、数据的保存与删除</h2>
+        <p>所有数据均存储在您的设备本地。您可以随时通过清除应用数据或在系统设置中卸载应用来删除全部本地数据。回收站中的图片仅在本机回收站中保留，不会同步到云端。</p>
+
+        <h2>五、本声明的更新</h2>
+        <p>我们可能根据功能更新对本声明进行修订。修订后的声明会在本页面更新，并在新版发布时生效。如有重大变更，我们会在应用内提示。</p>
+
+        <h2>六、儿童隐私</h2>
+        <p>本应用不面向 14 岁以下儿童。我们不会有意收集任何未成年人的个人信息。</p>
+
+        <div class="footer">
+            <p>本应用基于 <a href="https://github.com/xiang-tai-duo/wallpaper_android/blob/main/LICENSE">GNU GPL v3</a> 开源。</p>
+            <p class="meta">© 2026 xiang-tai-duo</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.xiangtaiduo.wallpaperchanger"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.xiangtaiduo.wallpaperchanger"
+        minSdk 24
+        targetSdk 34
+        // Build number is supplied by __build.sh via -PbuildNumber=N.
+        // Falls back to 1 when running gradle directly (e.g. from IDE).
+        def buildNumber = (project.findProperty('buildNumber') ?: '1').toInteger()
+        versionCode buildNumber
+        versionName "1.0.0.${buildNumber}"
+    }
+
+    buildTypes {
+        debug {
+            manifestPlaceholders = [internalActivitiesExported: "true"]
+        }
+        release {
+            manifestPlaceholders = [internalActivitiesExported: "false"]
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            // Allow flavor-only strings without a default-locale entry.
+            lint {
+                disable += "ExtraTranslation"
+                abortOnError false
+            }
+        }
+    }
+
+    flavorDimensions "edition"
+
+    splits {
+        abi {
+            enable true
+            reset()
+            universalApk true
+        }
+    }
+
+    productFlavors {
+        pro {
+            dimension "edition"
+        }
+        lite {
+            dimension "edition"
+            applicationIdSuffix ".lite"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.7.0"
+    implementation "androidx.constraintlayout:constraintlayout:2.1.4"
+    implementation "androidx.recyclerview:recyclerview:1.3.2"
+    implementation "androidx.viewpager2:viewpager2:1.1.0"
+    implementation "com.google.android.material:material:1.12.0"
+    implementation "androidx.documentfile:documentfile:1.0.1"
+    proImplementation "androidx.work:work-runtime:2.9.1"
+}
