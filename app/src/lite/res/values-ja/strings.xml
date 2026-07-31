@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">壁纸管理</string>
+    <string name="app_subtitle">手动更换壁纸</string>
+    <string name="about_title">このアプリについて</string>
+    <string name="about_privacy">プライバシー</string>
+    <string name="privacy_title">隐私声明</string>
+    <string name="privacy_collect_title">一、信息收集</string>
+    <string name="privacy_permission_title">二、权限说明</string>
+    <string name="privacy_third_party_title">三、第三方共享</string>
+    <string name="privacy_storage_title">四、数据存储与删除</string>
+    <string name="privacy_change_title">五、隐私声明的更新</string>
+    <string name="privacy_contact_title">六、联系我们</string>
+    <string name="privacy_children_title">七、儿童隐私</string>
+</resources>

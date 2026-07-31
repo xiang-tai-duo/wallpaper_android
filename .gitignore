@@ -1,0 +1,60 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+
+# Gradle files
+.gradle/
+build/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log Files
+*.log
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Keystore files
+*.jks
+*.keystore
+
+# Kotlin
+.kotlin/
+
+# Project-local notes
+codingStyle.txt
+
+# Local scratch / per-machine folders
+.xiaomi/
+.notes/
+.tmp/
+
+# Signing / build outputs
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+release/
+dist/
+
+# Tooling temporary files (e.g. stash markers, atomic-save artifacts)
+.!*[0-9]*!*
