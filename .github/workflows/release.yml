@@ -1,15 +1,13 @@
-/*
- * release.yml
- *
- * Automates building and publishing the Pro APK whenever a tag of the form
- * `v1.2.3.4` is pushed. The trailing build number is fed to Gradle via
- * `-PbuildNumber=...` so the resulting `versionName` matches the tag. All
- * APKs produced by the Pro release task (universal + per-ABI splits) are
- * uploaded as release assets.
- *
- * Author: Xiang Tai Duo <dev@xiangtaiduo.com>
- * Created: 2026-08-05
- */
+# release.yml
+#
+# Automates building and publishing the Pro APK whenever a tag of the form
+# `v1.2.3.4` is pushed. The trailing build number is fed to Gradle via
+# `-PbuildNumber=...` so the resulting `versionName` matches the tag. All
+# APKs produced by the Pro release task (universal + per-ABI splits) are
+# uploaded as release assets.
+#
+# Author: Xiang Tai Duo <dev@xiangtaiduo.com>
+# Created: 2026-08-05
 
 name: Release
 
