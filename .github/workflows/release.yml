@@ -1,0 +1,86 @@
+/*
+ * release.yml
+ *
+ * Automates building and publishing the Pro APK whenever a tag of the form
+ * `v1.2.3.4` is pushed. The trailing build number is fed to Gradle via
+ * `-PbuildNumber=...` so the resulting `versionName` matches the tag. All
+ * APKs produced by the Pro release task (universal + per-ABI splits) are
+ * uploaded as release assets.
+ *
+ * Author: Xiang Tai Duo <dev@xiangtaiduo.com>
+ * Created: 2026-08-05
+ */
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    name: Build Pro APK
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract build number from tag
+        id: meta
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          # versionName is "1.0.0.N" — last dot-separated segment is buildNumber.
+          BUILD_NUMBER="${VERSION##*.}"
+          if ! [[ "$BUILD_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "Tag '$TAG' must end with a numeric build number (e.g. v1.0.0.6)."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Assemble Pro release
+        run: ./gradlew assembleProRelease -PbuildNumber=${{ steps.meta.outputs.build_number }} --no-daemon
+
+      - name: Collect APKs
+        id: collect
+        run: |
+          mkdir -p release-output
+          find app/build/outputs/apk/pro/release -maxdepth 1 -name '*.apk' -exec cp {} release-output/ \;
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          ls -1 release-output/ >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Rename APKs for stable asset names
+        run: |
+          # Prefer an existing universal APK; otherwise just rename the first APK.
+          UNIVERSAL=$(ls release-output/*-universal-*.apk 2>/dev/null | head -1)
+          if [ -n "$UNIVERSAL" ]; then
+            mv "$UNIVERSAL" "release-output/wallpaper-pro-universal.apk"
+          elif [ "$(ls release-output/*.apk | wc -l | tr -d ' ')" = "1" ]; then
+            SINGLE=$(ls release-output/*.apk | head -1)
+            mv "$SINGLE" "release-output/wallpaper-pro-universal.apk"
+          fi
+          ls -la release-output/
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Wallpaper Rotation (Pro) v${{ steps.meta.outputs.version }}
+          generate_release_notes: true
+          files: |
+            release-output/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
